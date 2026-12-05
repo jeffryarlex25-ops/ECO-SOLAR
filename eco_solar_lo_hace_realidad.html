@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Solar | LO HACE REALIDAD - Climatización Solar y Carga EV en Casa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            900: '#064e3b',
+                        },
+                        electric: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            800: '#1e40af',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #10b981;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+            border: 3px solid #ffffff;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(37, 99, 235, 0.12) 0%, transparent 50%),
+                        #f8fafc;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- NAVEGACIÓN SUPERIOR FIJA -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-electric-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="sun" class="w-6 h-6 fill-current"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-electric-900">Eco <span class="text-emerald-500">Solar</span></span>
+                        <span class="block text-[9px] font-bold uppercase tracking-widest text-emerald-600 -mt-1">LO HACE REALIDAD</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <a href="#servicios" class="hover:text-emerald-600 transition-colors">Servicios</a>
+                    <a href="#galeria" class="hover:text-emerald-600 transition-colors">Proyectos</a>
+                    <a href="#calculadora" class="hover:text-emerald-600 transition-colors">Calculadora</a>
+                    <a href="#planes" class="hover:text-emerald-600 transition-colors">Planes</a>
+                    <a href="#testimonios" class="hover:text-emerald-600 transition-colors">Testimonios</a>
+                    <a href="#faq" class="hover:text-emerald-600 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Botón CTA y Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-electric-900 hover:bg-emerald-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-md hover:shadow-emerald-500/25">
+                        <span>Cotizar Ahora</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#servicios" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Servicios</a>
+            <a href="#galeria" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Proyectos</a>
+            <a href="#calculadora" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Calculadora</a>
+            <a href="#planes" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Planes</a>
+            <a href="#testimonios" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Testimonios</a>
+            <a href="#faq" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">FAQ</a>
+            <div class="pt-2">
+                <a href="#contacto" class="block w-full text-center bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-3 rounded-xl shadow-md">
+                    Cotizar Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-gradient pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Eco Solar • LO HACE REALIDAD</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-electric-900 leading-[1.12] tracking-tight">
+                        Climatización Solar y Carga EV en tu Hogar, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-electric-600">en Suscripción Mensual.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Olvídate de los altos costos de instalación y facturas eléctricas impagables. Alquila aires acondicionados inverter alimentados por paneles solares y cargadores rápidos para tu auto eléctrico con una cuota fija menor a lo que ahorras.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#planes" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-7 py-4 rounded-2xl shadow-lg shadow-emerald-500/30 transition-all hover:-translate-y-0.5">
+                            <span>Explorar Planes</span>
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#calculadora" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-electric-900 border border-slate-200 font-semibold px-7 py-4 rounded-2xl shadow-sm transition-all">
+                            <i data-lucide="calculator" class="w-5 h-5 text-electric-600"></i>
+                            <span>Calcular Ahorro</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-electric-900">Hasta 85%</p>
+                            <p class="text-xs text-slate-500">Ahorro en factura eléctrica</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-emerald-600">100%</p>
+                            <p class="text-xs text-slate-500">Garantía y soporte técnico</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-2xl text-electric-900">48 hrs</p>
+                            <p class="text-xs text-slate-500">Instalación certificada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-lg lg:max-w-none">
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-400/25 via-electric-500/20 to-transparent rounded-3xl blur-2xl"></div>
+                        
+                        <div class="relative bg-electric-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-700/60 overflow-hidden">
+                            <div class="flex items-center justify-between pb-6 border-b border-slate-800">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                        <i data-lucide="sun" class="w-6 h-6"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Estado del Sistema Hogar</p>
+                                        <p class="font-semibold text-sm flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                            Generación Solar Óptima
+                                        </p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">
+                                    +4.8 kW Activos
+                                </span>
+                            </div>
+
+                            <div class="my-6 bg-electric-950/70 rounded-2xl p-5 border border-slate-800/80 relative">
+                                <svg viewBox="0 0 420 190" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="355" cy="40" r="22" fill="#34D399" fill-opacity="0.25"/>
+                                    <circle cx="355" cy="40" r="13" fill="#10B981"/>
+                                    <path d="M335 48 L245 72" stroke="#34D399" stroke-width="2" stroke-dasharray="4 4"/>
+                                    <path d="M60 105 L165 45 L270 105" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="80" y="105" width="170" height="70" rx="6" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+                                    <polygon points="168,52 248,97 228,104 152,61" fill="#2563EB" stroke="#93C5FD" stroke-width="1.5"/>
+                                    <line x1="185" y1="62" x2="170" y2="70" stroke="#93C5FD" stroke-width="1"/>
+                                    <line x1="208" y1="75" x2="193" y2="83" stroke="#93C5FD" stroke-width="1"/>
+                                    <line x1="230" y1="88" x2="215" y2="96" stroke="#93C5FD" stroke-width="1"/>
+                                    <rect x="102" y="120" width="54" height="18" rx="4" fill="#F8FAFC"/>
+                                    <line x1="108" y1="133" x2="150" y2="133" stroke="#10B981" stroke-width="2"/>
+                                    <path d="M112 144 Q118 150 112 156" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M128 144 Q134 150 128 156" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M144 144 Q150 150 144 156" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                                    <rect x="278" y="118" width="22" height="32" rx="4" fill="#10B981"/>
+                                    <circle cx="289" cy="130" r="4" fill="#ECFDF5"/>
+                                    <path d="M300 138 C320 138, 318 158, 336 158" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M335 162 L342 146 C345 141 352 138 360 138 L385 138 C392 138 398 142 402 148 L408 162 Z" fill="#3B82F6"/>
+                                    <rect x="332" y="158" width="80" height="13" rx="5" fill="#2563EB"/>
+                                    <circle cx="348" cy="171" r="7" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+                                    <circle cx="394" cy="171" r="7" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+                                    <line x1="30" y1="178" x2="415" y2="178" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-slate-800/70 p-4 rounded-2xl border border-slate-700/50">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs text-slate-400">Aire Acondicionado</span>
+                                        <i data-lucide="wind" class="w-4 h-4 text-sky-400"></i>
+                                    </div>
+                                    <p class="font-display font-bold text-xl">21°C <span class="text-xs font-normal text-emerald-400">100% Solar</span></p>
+                                    <p class="text-[11px] text-slate-400 mt-1">Consumo de red: $0 COP</p>
+                                </div>
+
+                                <div class="bg-slate-800/70 p-4 rounded-2xl border border-slate-700/50">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs text-slate-400">Cargador EV Nivel 2</span>
+                                        <i data-lucide="battery-charging" class="w-4 h-4 text-emerald-400"></i>
+                                    </div>
+                                    <p class="font-display font-bold text-xl">84% <span class="text-xs font-normal text-sky-400">7.4 kW</span></p>
+                                    <p class="text-[11px] text-slate-400 mt-1">+260 km listos para hoy</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE SERVICIOS PRINCIPALES -->
+    <section id="servicios" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Soluciones Todo Incluido</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-electric-900 mt-2">
+                    Dos Tecnologías Limpias en un Modelo de Alquiler Inteligente
+                </h2>
+                <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                    Eliminamos las barreras económicas de la transición energética. Nosotros invertimos en los equipos, los instalamos y los mantenemos funcionando al 100%.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+                <div class="group bg-slate-50 hover:bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 hover:border-emerald-500/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                <i data-lucide="sun-snow" class="w-7 h-7"></i>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                                Cero Sobrecostos Eléctricos
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-2xl text-electric-900 mb-3">
+                            Alquiler de Aires Acondicionados Solares
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Disfruta de ambientes frescos todo el día sin temor al recibo de luz. Instalamos equipos Inverter de alta eficiencia SEER 22+ conectados directamente a un arreglo de paneles solares dedicados en tu techo.
+                        </p>
+
+                        <ul class="space-y-3.5 mb-8">
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span><strong>Climatización 100% respaldada por energía solar</strong> durante las horas de mayor calor.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span><strong>Instalación profesional incluida</strong> (tuberías, soportes, inversor híbrido y paneles).</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5"></i>
+                                <span><strong>Mantenimiento preventivo semestral</strong>, limpieza de filtros y recarga de gas sin costo.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-200/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Alquiler mensual desde</span>
+                            <span class="font-display font-extrabold text-xl sm:text-2xl text-electric-900">$249.000 <span class="text-xs sm:text-sm font-normal text-slate-500">COP /mes</span></span>
+                        </div>
+                        <a href="#calculadora" onclick="selectServiceFromCard('ac')" class="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                            <span>Simular ahorro</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group bg-slate-50 hover:bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 hover:border-electric-500/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-electric-500/10 text-electric-600 flex items-center justify-center group-hover:bg-electric-600 group-hover:text-white transition-colors">
+                                <i data-lucide="zap" class="w-7 h-7"></i>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-full bg-electric-100 text-electric-800 text-xs font-bold">
+                                Carga Rápida Nivel 2
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-2xl text-electric-900 mb-3">
+                            Cargadores Residenciales para Vehículos Eléctricos
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Convierte tu garaje en una estación de carga ultrarrápida y ecológica. Instalamos cargadores Wallbox de 7.4 kW a 11 kW sincronizados con generación solar para recargar tu auto eléctrico con energía limpia.
+                        </p>
+
+                        <ul class="space-y-3.5 mb-8">
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Carga hasta 6 veces más rápida</strong> que un enchufe convencional (conectores Tipo 1, Tipo 2 y NACS).</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Integración con paneles solares</strong> para aprovechar excedentes energéticos diarios.</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-sm text-slate-700">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-electric-600 shrink-0 mt-0.5"></i>
+                                <span><strong>Gestión inteligente desde App</strong>: programa horarios valle, controla el gasto y bloquea el acceso.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-200/80 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-500 block">Alquiler mensual desde</span>
+                            <span class="font-display font-extrabold text-xl sm:text-2xl text-electric-900">$199.000 <span class="text-xs sm:text-sm font-normal text-slate-500">COP /mes</span></span>
+                        </div>
+                        <a href="#calculadora" onclick="selectServiceFromCard('ev')" class="inline-flex items-center gap-2 text-electric-600 hover:text-electric-700 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                            <span>Simular ahorro</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE DE BENEFICIOS -->
+            <div class="mt-20 pt-16 border-t border-slate-200/80">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-electric-600 font-semibold text-sm uppercase tracking-wider">Ventajas Exclusivas</span>
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-electric-900 mt-2">
+                        ¿Por qué alquilar con Eco Solar?
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="wallet" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-electric-900 mb-1.5">$0 Inversión Inicial</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">No descapitalices tu hogar. Eco Solar financia el 100% de los equipos solares y cargadores.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
+                        <div class="w-11 h-11 rounded-xl bg-electric-500/15 text-electric-600 flex items-center justify-center mb-4">
+                            <i data-lucide="wrench" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-electric-900 mb-1.5">Mantenimiento Incluido</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Limpieza de paneles, revisión de gas y diagnóstico eléctrico semestral sin cargos extra.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mb-4">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-electric-900 mb-1.5">Garantía Total de por Vida</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Mientras dure tu suscripción con Eco Solar, cualquier repuesto o falla está 100% cubierta.</p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
+                        <div class="w-11 h-11 rounded-xl bg-electric-500/15 text-electric-600 flex items-center justify-center mb-4">
+                            <i data-lucide="trending-down" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-base text-electric-900 mb-1.5">Ahorro Neto Inmediato</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Tu cuota mensual en COP es menor al ahorro que logras en tu factura eléctrica y gasolina.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: GALERÍA DE PROYECTOS REALES EN COLOMBIA -->
+    <section id="galeria" class="py-20 lg:py-28 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider">Instalaciones Reales</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">
+                        Hogares Solares y Carga EV en Acción
+                    </h2>
+                    <p class="text-slate-300 mt-2 text-base max-w-xl">
+                        Conoce algunas de nuestras instalaciones recientes en casas campestres y conjuntos residenciales del país.
+                    </p>
+                </div>
+                <!-- Filtros de galería -->
+                <div class="flex flex-wrap gap-2" id="gallery-filters">
+                    <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl bg-emerald-500 text-electric-950 font-bold text-xs transition-all">Todos</button>
+                    <button type="button" data-filter="ac" class="filter-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold text-xs transition-all">Aires Solares</button>
+                    <button type="button" data-filter="ev" class="filter-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold text-xs transition-all">Cargadores EV</button>
+                    <button type="button" data-filter="combo" class="filter-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold text-xs transition-all">Eco-Total</button>
+                </div>
+            </div>
+
+            <!-- Grid de Proyectos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                
+                <!-- Proyecto 1 -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700/80" data-category="combo">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1508873696983-2df5c920aac9?auto=format&fit=crop&w=800&q=80" alt="Instalación Eco-Total" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-emerald-500 text-electric-950 font-bold text-xs">Plan Eco-Total</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-emerald-400 font-semibold mb-1">Cali, Valle del Cauca</p>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Casa Campestre Los Samanes</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Instalación de 6 paneles solares en techo, aire inverter de 18,000 BTU y cargador Wallbox de 7.4 kW para vehículo BYD. Ahorro superior a $620.000 COP/mes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700/80" data-category="ac">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Aire Solar Inverter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-sky-500 text-white font-bold text-xs">Plan Clima Solar</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-sky-400 font-semibold mb-1">Pereira, Risaralda</p>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Apartamento Cerritos del Sur</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Climatización solar dedicada para alcoba principal. Confort térmico permanente a 21°C sin incremento en la factura de energía de la copropiedad.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3 -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700/80" data-category="ev">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?auto=format&fit=crop&w=800&q=80" alt="Cargador EV Residencial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-electric-500 text-white font-bold text-xs">Plan Movilidad EV</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-electric-400 font-semibold mb-1">Medellín, Antioquia</p>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Conjunto El Poblado Hills</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Estación Wallbox inteligente de 11 kW instalada en garaje subterráneo privado con balanceo dinámico de carga y control RFID de acceso.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 4 -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700/80" data-category="ac">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Aire Acondicionado Inverter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-sky-500 text-white font-bold text-xs">Plan Clima Solar</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-sky-400 font-semibold mb-1">Armenia, Quindío</p>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Residencia Las Palmas</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Sistema doble de climatización solar para área social y estudio. Operación totalmente autónoma durante las horas pico de radiación solar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5 -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700/80" data-category="combo">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Eco-Total Solar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-emerald-500 text-electric-950 font-bold text-xs">Plan Eco-Total</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-emerald-400 font-semibold mb-1">Bogotá / Chía</p>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Casa Sabana de Occidente</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Integración solar para carga de Volvo XC40 Recharge y climatización eficiente con bomba de calor y paneles monocristalinos de última generación.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 6 -->
+                <div class="gallery-item group relative rounded-3xl overflow-hidden bg-slate-800 border border-slate-700/80" data-category="ev">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80" alt="Cargador EV Hogar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent"></div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-electric-500 text-white font-bold text-xs">Plan Movilidad EV</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-xs text-electric-400 font-semibold mb-1">Manizales, Caldas</p>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Sector Milán</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Cargador residencial compacto con programación horaria nocturna para aprovechar tarifas valle y carga solar diurna complementaria.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CÓMO FUNCIONA (4 PASOS) -->
+    <section id="como-funciona" class="py-20 lg:py-28 bg-electric-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-electric-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider">Proceso Ágil y Sin Complicaciones</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">
+                    Cómo Funciona tu Suscripción Eco Solar
+                </h2>
+                <p class="text-slate-300 mt-4 text-base sm:text-lg">
+                    En menos de una semana pasas de pagar altas facturas de energía a disfrutar climatización solar y carga rápida en casa sin desembolsos iniciales.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <div class="hidden lg:block absolute top-12 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-emerald-500/40 via-electric-500/40 to-emerald-500/40 z-0"></div>
+
+                <div class="relative z-10 bg-slate-800/80 backdrop-blur-sm border border-slate-700/80 rounded-3xl p-7 hover:border-emerald-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-electric-950 font-display font-extrabold text-xl flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-110 transition-transform">
+                            01
+                        </div>
+                        <i data-lucide="calculator" class="w-6 h-6 text-emerald-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2.5">Simula y Elige tu Plan</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Usa nuestra calculadora de ahorro o selecciona el plan que mejor se adapte a tus habitaciones y vehículo eléctrico.
+                    </p>
+                </div>
+
+                <div class="relative z-10 bg-slate-800/80 backdrop-blur-sm border border-slate-700/80 rounded-3xl p-7 hover:border-electric-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-electric-600 text-white font-display font-extrabold text-xl flex items-center justify-center shadow-lg shadow-electric-600/25 group-hover:scale-110 transition-transform">
+                            02
+                        </div>
+                        <i data-lucide="clipboard-check" class="w-6 h-6 text-sky-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2.5">Visita Técnica Gratuita</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Nuestros ingenieros evalúan la radiación solar de tu techo y tu tablero eléctrico para garantizar una instalación segura.
+                    </p>
+                </div>
+
+                <div class="relative z-10 bg-slate-800/80 backdrop-blur-sm border border-slate-700/80 rounded-3xl p-7 hover:border-emerald-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-electric-950 font-display font-extrabold text-xl flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:scale-110 transition-transform">
+                            03
+                        </div>
+                        <i data-lucide="hard-hat" class="w-6 h-6 text-emerald-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2.5">Instalación en 48 Horas</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Montamos los paneles, el aire acondicionado inverter o el cargador EV certificado RETIE sin obras invasivas ni costos extra.
+                    </p>
+                </div>
+
+                <div class="relative z-10 bg-slate-800/80 backdrop-blur-sm border border-slate-700/80 rounded-3xl p-7 hover:border-electric-500/50 transition-all group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-electric-600 text-white font-display font-extrabold text-xl flex items-center justify-center shadow-lg shadow-electric-600/25 group-hover:scale-110 transition-transform">
+                            04
+                        </div>
+                        <i data-lucide="smile-plus" class="w-6 h-6 text-sky-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2.5">Ahorra desde el Día 1</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Controla todo desde tu celular, disfruta confort térmico y carga limpia con mantenimiento semestral y garantía vitalicia.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-14 text-center">
+                <a href="#contacto" class="inline-flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-electric-950 font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5">
+                    <span>Agendar mi Evaluación Gratuita</span>
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORA INTERACTIVA DE AHORRO CON FACTURA DESGLOSADA -->
+    <section id="calculadora" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Simulador con Factura Desglosada</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-electric-900 mt-2">
+                    Compara tu Gasto Actual vs. Tu Suscripción Eco Solar
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Ajusta los controles de uso y observa en tiempo real el desglose financiero de tu recibo de energía y combustible.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Panel Izquierdo: Controles -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 space-y-8">
+                        <div>
+                            <label class="block text-sm font-bold text-electric-900 mb-3">
+                                1. Selecciona el sistema que deseas alquilar:
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="service-selector">
+                                <button type="button" data-service="ac" class="service-btn active flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 text-electric-900 transition-all">
+                                    <i data-lucide="sun-snow" class="w-6 h-6 text-emerald-600 mb-1.5"></i>
+                                    <span class="font-bold text-sm">Aire Solar</span>
+                                    <span class="text-[11px] text-slate-500">Climatización</span>
+                                </button>
+
+                                <button type="button" data-service="ev" class="service-btn flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-slate-200 hover:border-electric-400 bg-white text-slate-700 transition-all">
+                                    <i data-lucide="zap" class="w-6 h-6 text-electric-600 mb-1.5"></i>
+                                    <span class="font-bold text-sm">Cargador EV</span>
+                                    <span class="text-[11px] text-slate-500">Movilidad en casa</span>
+                                </button>
+
+                                <button type="button" data-service="combo" class="service-btn flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-white text-slate-700 transition-all relative">
+                                    <span class="absolute -top-2.5 right-3 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Más Ahorro</span>
+                                    <i data-lucide="sparkles" class="w-6 h-6 text-emerald-500 mb-1.5"></i>
+                                    <span class="font-bold text-sm">Combo Total</span>
+                                    <span class="text-[11px] text-slate-500">Aire + EV + Solar</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="ac-control-group" class="space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200/70">
+                            <div class="flex justify-between items-center">
+                                <label for="ac-hours" class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                                    <i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i>
+                                    Horas diarias de uso de Aire Acondicionado
+                                </label>
+                                <span id="ac-hours-val" class="font-display font-extrabold text-lg text-emerald-600 bg-white px-3 py-1 rounded-lg border border-slate-200">
+                                    8 hrs/día
+                                </span>
+                            </div>
+                            <input type="range" id="ac-hours" min="2" max="24" value="8" step="1">
+
+                            <div class="pt-3 flex items-center justify-between border-t border-slate-200/80">
+                                <span class="text-xs font-medium text-slate-600">Cantidad de unidades (12,000 - 18,000 BTU):</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="ac-minus" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">-</button>
+                                    <span id="ac-units-val" class="font-bold text-sm w-6 text-center">1</span>
+                                    <button type="button" id="ac-plus" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="ev-control-group" class="hidden space-y-3 bg-slate-50 p-5 rounded-2xl border border-slate-200/70">
+                            <div class="flex justify-between items-center">
+                                <label for="ev-km" class="text-sm font-semibold text-slate-700 flex items-center gap-2">
+                                    <i data-lucide="car" class="w-4 h-4 text-electric-600"></i>
+                                    Kilómetros conducidos por semana
+                                </label>
+                                <span id="ev-km-val" class="font-display font-extrabold text-lg text-electric-600 bg-white px-3 py-1 rounded-lg border border-slate-200">
+                                    350 km/sem
+                                </span>
+                            </div>
+                            <input type="range" id="ev-km" min="100" max="1000" value="350" step="25">
+                        </div>
+
+                        <p class="text-xs text-slate-400 flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-4 h-4 shrink-0 text-slate-400"></i>
+                            Cálculos estimados con tarifa eléctrica residencial en Colombia ($920 COP/kWh) y gasolina corriente ($15.800 COP/gal).
+                        </p>
+                    </div>
+
+                    <!-- Panel Derecho: Factura Desglosada -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-electric-900 via-electric-900 to-slate-900 text-white p-6 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-4 border-b border-slate-700 mb-6">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Desglose Financiero Mensual</span>
+                                <span class="px-2.5 py-1 rounded-md bg-white/10 text-xs text-slate-200">Inversión: $0 COP</span>
+                            </div>
+
+                            <div class="space-y-3.5 text-sm mb-6 pb-6 border-b border-slate-700">
+                                <div class="flex justify-between text-slate-300">
+                                    <span>Gasto tradicional actual:</span>
+                                    <span id="bill-traditional" class="font-bold text-red-400">$601.000 COP</span>
+                                </div>
+                                <div class="flex justify-between text-slate-300">
+                                    <span>Cuota fija Eco Solar:</span>
+                                    <span id="bill-rental" class="font-bold text-white">$249.000 COP</span>
+                                </div>
+                                <div class="flex justify-between text-slate-300">
+                                    <span>Ahorro neto mensual:</span>
+                                    <span id="bill-savings" class="font-bold text-emerald-400">+$352.000 COP</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30">
+                                <p class="text-xs text-slate-300">Ganancia neta en tu bolsillo:</p>
+                                <p id="res-net-benefit" class="font-display font-extrabold text-2xl text-emerald-400 mt-1">+$103.000 COP / mes</p>
+                                <p id="res-co2" class="text-xs text-slate-300 mt-2">1,480 kg de CO₂ evitados al año</p>
+                            </div>
+                        </div>
+
+                        <a href="#contacto" id="calc-cta-btn" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-electric-950 font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all">
+                            <span>Solicitar este Plan</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PLANES DE ALQUILER -->
+    <section id="planes" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Suscripciones Transparentes</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-electric-900 mt-2">
+                    Elige el Plan Ideal para tu Hogar
+                </h2>
+                <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                    Sin letras pequeñas ni gastos ocultos. Todos nuestros planes incluyen instalación certificada, monitoreo 24/7 y reemplazo por garantía.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Climatización</span>
+                            <i data-lucide="sun-snow" class="w-6 h-6 text-emerald-600"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-electric-900">Plan Clima Solar</h3>
+                        <p class="text-sm text-slate-500 mt-1">Ideal para refrescar habitaciones o sala principal con energía del sol.</p>
+
+                        <div class="my-6 pb-6 border-b border-slate-200">
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="font-display font-extrabold text-3xl sm:text-4xl text-electric-900">$249.000</span>
+                                <span class="text-slate-500 text-xs sm:text-sm">COP / mes</span>
+                            </div>
+                            <p class="text-xs text-emerald-600 font-semibold mt-1">$0 COP costo de instalación inicial</p>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                                <span>1 Aire Acondicionado Inverter Solar (12,000 BTU)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                                <span>Kit de 3 paneles solares monocristalinos</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                                <span>Control vía Wi-Fi y asistente de voz</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+                                <span>Mantenimiento preventivo cada 6 meses</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPlan('Plan Clima Solar ($249.000 COP/mes)')" class="w-full py-3.5 px-6 rounded-xl border-2 border-electric-900 text-electric-900 hover:bg-electric-900 hover:text-white font-bold text-sm transition-colors">
+                        Seleccionar Plan Clima
+                    </button>
+                </div>
+
+                <div class="bg-electric-900 text-white rounded-3xl p-8 border-2 border-emerald-400 shadow-2xl relative flex flex-col justify-between lg:-translate-y-4">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-emerald-400 to-emerald-500 text-electric-950 text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
+                        Más Popular • Ahorro Máximo
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 pt-2">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Ecosistema Completo</span>
+                            <i data-lucide="zap" class="w-6 h-6 text-emerald-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl">Plan Hogar Eco-Total</h3>
+                        <p class="text-sm text-slate-300 mt-1">Climatización solar y estación de carga EV integradas en un solo sistema.</p>
+
+                        <div class="my-6 pb-6 border-b border-slate-700">
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="font-display font-extrabold text-4xl sm:text-[2.65rem] text-white">$399.000</span>
+                                <span class="text-slate-300 text-xs sm:text-sm">COP / mes</span>
+                            </div>
+                            <p class="text-xs text-emerald-400 font-semibold mt-1">Ahorras $49.000 COP/mes vs contratar por separado</p>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span><strong>Aire Acondicionado Solar Inverter</strong> (hasta 18,000 BTU)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span><strong>Cargador EV Residencial Nivel 2</strong> (7.4 kW / 11 kW)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span><strong>Arreglo de 6 paneles solares</strong> de alta eficiencia</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span>Balanceo dinámico de carga y App unificada</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span>Soporte prioritario 24/7 y seguro contra daños</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPlan('Plan Hogar Eco-Total ($399.000 COP/mes)')" class="w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-electric-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 transition-all">
+                        Elegir Plan Eco-Total
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-electric-100 text-electric-800 text-xs font-bold">Movilidad Eléctrica</span>
+                            <i data-lucide="battery-charging" class="w-6 h-6 text-electric-600"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-electric-900">Plan Movilidad EV</h3>
+                        <p class="text-sm text-slate-500 mt-1">Carga rápida y segura en tu garaje para cualquier vehículo eléctrico o híbrido.</p>
+
+                        <div class="my-6 pb-6 border-b border-slate-200">
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="font-display font-extrabold text-3xl sm:text-4xl text-electric-900">$199.000</span>
+                                <span class="text-slate-500 text-xs sm:text-sm">COP / mes</span>
+                            </div>
+                            <p class="text-xs text-electric-600 font-semibold mt-1">$0 COP costo de instalación inicial</p>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-5 h-5 text-electric-600 shrink-0"></i>
+                                <span>Cargador Wallbox inteligente Nivel 2 (7.4 kW)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-5 h-5 text-electric-600 shrink-0"></i>
+                                <span>Protecciones eléctricas dedicadas y cableado certificado</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-5 h-5 text-electric-600 shrink-0"></i>
+                                <span>Compatible con paneles solares existentes</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-5 h-5 text-electric-600 shrink-0"></i>
+                                <span>App móvil con historial de consumo y tarjetas RFID</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPlan('Plan Movilidad EV ($199.000 COP/mes)')" class="w-full py-3.5 px-6 rounded-xl border-2 border-electric-900 text-electric-900 hover:bg-electric-900 hover:text-white font-bold text-sm transition-colors">
+                        Seleccionar Plan EV
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: TESTIMONIOS DE CLIENTES EN COLOMBIA -->
+    <section id="testimonios" class="py-20 lg:py-28 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Casos de Éxito Verificados</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-electric-900 mt-2">
+                    Lo que Dicen Nuestros Clientes
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Familias en todo el país que ya transformaron la energía de sus hogares con Eco Solar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed italic mb-6">
+                            "Tengo el aire acondicionado prendido todo el día en mi estudio en Pereira y mi recibo de energía no subió un solo peso. El equipo de Eco Solar hizo la instalación en 2 días sin molestar para nada."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-11 h-11 rounded-full bg-emerald-500/20 text-emerald-700 font-bold flex items-center justify-center">
+                            CM
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-sm text-electric-900">Catalina Morales</p>
+                            <p class="text-xs text-slate-500">Propietaria Plan Clima Solar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed italic mb-6">
+                            "Cargar mi BYD Song Plus en casa con el Wallbox y paneles solares me ahorra más de $500.000 COP al mes en gasolina. El modelo de alquiler es perfecto porque no tuve que gastar millones de contado."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-11 h-11 rounded-full bg-electric-500/20 text-electric-700 font-bold flex items-center justify-center">
+                            DR
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-sm text-electric-900">Diego Restrepo</p>
+                            <p class="text-xs text-slate-500">Propietario Plan Eco-Total</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-slate-700 text-sm leading-relaxed italic mb-6">
+                            "Excelente servicio al cliente y mantenimiento impecable. Cada 6 meses vienen a revisar los equipos y limpiar los paneles. 100 recomendados en todo el Eje Cafetero."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+                        <div class="w-11 h-11 rounded-full bg-emerald-500/20 text-emerald-700 font-bold flex items-center justify-center">
+                            AV
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-sm text-electric-900">Ana María Valencia</p>
+                            <p class="text-xs text-slate-500">Propietaria Plan Movilidad EV</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: PREGUNTAS FRECUENTES (FAQ) DESPLEGABLES -->
+    <section id="faq" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Resolvemos tus Dudas</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-electric-900 mt-2">
+                    Preguntas Frecuentes sobre el Alquiler
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Todo lo que necesitas saber sobre contratos, instalaciones y mantenimiento de Eco Solar.
+                </p>
+            </div>
+
+            <div class="space-y-4" id="faq-accordion">
+                
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button type="button" class="faq-toggle w-full p-6 text-left flex justify-between items-center gap-4 font-display font-bold text-electric-900 hover:text-emerald-600 transition-colors">
+                        <span>¿Qué incluye exactamente la cuota mensual de alquiler?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                        La cuota mensual incluye el 100% de los equipos (paneles solares, inversores, aire acondicionado inverter o cargador EV), la instalación profesional certificada RETIE, mantenimiento preventivo semestral, soporte técnico prioritario 24/7 y garantía total de reemplazo ante cualquier falla técnica mientras el contrato esté vigente.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button type="button" class="faq-toggle w-full p-6 text-left flex justify-between items-center gap-4 font-display font-bold text-electric-900 hover:text-emerald-600 transition-colors">
+                        <span>¿Qué pasa si me mudó de casa durante el contrato de alquiler?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                        Tienes dos opciones flexibles: puedes trasladar el sistema a tu nuevo domicilio con nuestro equipo técnico (aplican tarifas preferenciales de reubicación), o transferir la suscripción a los nuevos propietarios del inmueble sin penalizaciones.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button type="button" class="faq-toggle w-full p-6 text-left flex justify-between items-center gap-4 font-display font-bold text-electric-900 hover:text-emerald-600 transition-colors">
+                        <span>¿Los cargadores EV son compatibles con cualquier vehículo eléctrico?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                        Sí. Nuestros cargadores Wallbox cuentan con conectores universales Tipo 1, Tipo 2 y adaptadores NACS, siendo compatibles con el 100% de los vehículos eléctricos e híbridos enchufables disponibles en Colombia (BYD, Renault, BMW, Volvo, Nissan, Chevrolet, etc.).
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button type="button" class="faq-toggle w-full p-6 text-left flex justify-between items-center gap-4 font-display font-bold text-electric-900 hover:text-emerald-600 transition-colors">
+                        <span>¿Qué ocurre si hay días nublados o invierno?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                        Nuestros sistemas híbridos están diseñados para aprovechar la radiación difusa y almacenan excedentes. En días de menor radiación, el equipo se apoya automáticamente en la red eléctrica convencional sin interrumpir tu comodidad, asegurando que el ahorro se mantenga ponderado durante todo el año.
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
+                    <button type="button" class="faq-toggle w-full p-6 text-left flex justify-between items-center gap-4 font-display font-bold text-electric-900 hover:text-emerald-600 transition-colors">
+                        <span>¿Se requiere algún pago inicial o cuota de entrada?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-4">
+                        ¡Cero pesos! El modelo de Eco Solar es 100% por suscripción. No pagas cuota inicial de equipos ni costos de instalación. Tu primera cuota mensual solo se empieza a facturar una vez el sistema esté instalado, probado y funcionando a plena satisfacción en tu hogar.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO / SOLICITUD DE VISITA TÉCNICA -->
+    <section id="contacto" class="py-20 lg:py-28 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <div class="lg:col-span-5 bg-electric-900 text-white p-8 sm:p-12 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-4">
+                                Evaluación Técnica Gratuita
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl leading-tight mb-4">
+                                Agenda tu Visita Técnica sin Compromiso
+                            </h2>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                                Un ingeniero especialista visitará tu domicilio (o realizará una evaluación satelital) para confirmar la viabilidad solar y entregarte tu propuesta personalizada en 24 horas.
+                            </p>
+
+                            <div class="space-y-5 text-sm">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-400 shrink-0">
+                                        <i data-lucide="phone" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Línea Directa Atención</p>
+                                        <p class="font-semibold">+57 (606) 340 8900</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-400 shrink-0">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Correo Electrónico</p>
+                                        <p class="font-semibold">proyectos@ecosolarhome.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-400 shrink-0">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-slate-400">Cobertura Residencial</p>
+                                        <p class="font-semibold">Servicio en todo el área metropolitana</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 pt-6 border-t border-slate-800 flex items-center gap-3 text-xs text-slate-400">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                            <span>Tus datos están protegidos y solo se utilizan para coordinar tu estudio energético.</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 p-8 sm:p-12">
+                        <form id="quote-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Nombre Completo *</label>
+                                    <input type="text" id="full-name" required placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Teléfono / WhatsApp *</label>
+                                    <input type="tel" id="phone" required placeholder="Ej. +57 300 123 4567" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Correo Electrónico *</label>
+                                    <input type="email" id="email" required placeholder="carlos@ejemplo.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition-all">
+                                </div>
+
+                                <div>
+                                    <label for="selected-plan" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Plan o Servicio de Interés</label>
+                                    <select id="selected-plan" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm bg-white transition-all">
+                                        <option value="Plan Hogar Eco-Total ($399.000 COP/mes)">Plan Hogar Eco-Total ($399.000 COP/mes)</option>
+                                        <option value="Plan Clima Solar ($249.000 COP/mes)">Plan Clima Solar ($249.000 COP/mes)</option>
+                                        <option value="Plan Movilidad EV ($199.000 COP/mes)">Plan Movilidad EV ($199.000 COP/mes)</option>
+                                        <option value="Cotización Personalizada">Cotización Personalizada (Varios equipos)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="address" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Ciudad y Dirección (o Barrio) *</label>
+                                <input type="text" id="address" required placeholder="Ej. Av. Circunvalar #14-20, Pereira / Medellín / Cali" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition-all">
+                            </div>
+
+                            <div>
+                                <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Comentarios adicionales (Opcional)</label>
+                                <textarea id="notes" rows="3" placeholder="Cuéntanos si tienes casa propia, modelo de tu vehículo eléctrico o cuántas habitaciones deseas climatizar..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 text-base">
+                                <span>Solicitar Visita Técnica Gratuita</span>
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </button>
+                        </form>
+
+                        <div id="form-success" class="hidden text-center py-10 space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-electric-900">
+                                ¡Solicitud Recibida con Éxito!
+                            </h3>
+                            <p class="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
+                                Gracias <span id="confirm-name" class="font-bold text-electric-900"></span>. En <strong>Eco Solar</strong> hemos registrado tu interés en <span id="confirm-plan" class="font-bold text-emerald-600"></span>. Un asesor energético te contactará en menos de 2 horas hábiles para coordinar tu visita.
+                            </p>
+                            <div class="pt-4">
+                                <button type="button" id="reset-form-btn" class="text-sm font-semibold text-electric-600 hover:text-electric-800 underline">
+                                    Enviar otra solicitud
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-electric-950 text-slate-400 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-electric-600 flex items-center justify-center text-white">
+                            <i data-lucide="sun" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-xl text-white">Eco <span class="text-emerald-400">Solar</span></span>
+                            <span class="block text-[9px] font-bold uppercase tracking-widest text-emerald-400 -mt-1">LO HACE REALIDAD</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        En Eco Solar democratizamos el acceso a la climatización solar y la movilidad eléctrica residencial en Colombia mediante alquiler inteligente sin inversión inicial.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#servicios" class="hover:text-emerald-400 transition-colors">Aires Acondicionados Solares</a></li>
+                        <li><a href="#galeria" class="hover:text-emerald-400 transition-colors">Proyectos Reales</a></li>
+                        <li><a href="#calculadora" class="hover:text-emerald-400 transition-colors">Calculadora de Ahorro</a></li>
+                        <li><a href="#planes" class="hover:text-emerald-400 transition-colors">Planes y Tarifas</a></li>
+                        <li><a href="#faq" class="hover:text-emerald-400 transition-colors">Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-4">Soporte al Cliente</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#contacto" class="hover:text-emerald-400 transition-colors">Agendar Visita Técnica</a></li>
+                        <li><a href="#planes" class="hover:text-emerald-400 transition-colors">Garantía y Mantenimiento</a></li>
+                        <li><a href="#faq" class="hover:text-emerald-400 transition-colors">Compatibilidad de Vehículos EV</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Términos del Contrato de Alquiler</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-4">Contacto Directo</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
+                            <span>Parque Empresarial EcoTech, Torre B, Of. 402</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>+57 (606) 340 8900</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <span>hola@ecosolarhome.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2026 Eco Solar S.A.S. LO HACE REALIDAD. Todos los derechos reservados.</p>
+                <p class="text-slate-500">Energía limpia residencial • Climatización Solar & Movilidad Eléctrica</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERACTIVO -->
+    <script>
+        lucide.createIcons();
+
+        // 1. Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Filtro de Galería de Proyectos
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-500', 'text-electric-950');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.add('bg-emerald-500', 'text-electric-950');
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+
+                const filter = btn.dataset.filter;
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Calculadora Interactiva con Factura Desglosada
+        let currentService = 'ac';
+        let acHours = 8;
+        let acUnits = 1;
+        let evKm = 350;
+
+        const serviceBtns = document.querySelectorAll('.service-btn');
+        const acControlGroup = document.getElementById('ac-control-group');
+        const evControlGroup = document.getElementById('ev-control-group');
+
+        const acHoursInput = document.getElementById('ac-hours');
+        const acHoursVal = document.getElementById('ac-hours-val');
+        const acUnitsVal = document.getElementById('ac-units-val');
+        const acMinusBtn = document.getElementById('ac-minus');
+        const acPlusBtn = document.getElementById('ac-plus');
+
+        const evKmInput = document.getElementById('ev-km');
+        const evKmVal = document.getElementById('ev-km-val');
+
+        const billTraditional = document.getElementById('bill-traditional');
+        const billRental = document.getElementById('bill-rental');
+        const billSavings = document.getElementById('bill-savings');
+        const resNetBenefit = document.getElementById('res-net-benefit');
+        const resCo2 = document.getElementById('res-co2');
+        const calcCtaBtn = document.getElementById('calc-cta-btn');
+
+        function formatCOP(value) {
+            return '$' + Math.round(value).toLocaleString('es-CO') + ' COP';
+        }
+
+        function updateCalculator() {
+            const rawAcSavings = acHours * 1.45 * 920 * 30 * acUnits;
+            const acSavings = Math.round(rawAcSavings / 1000) * 1000;
+            const acFee = 249000 + (acUnits - 1) * 185000;
+            const acCo2 = Math.round(acHours * 1.45 * 365 * 0.42 * acUnits);
+
+            const rawEvSavings = (evKm * 4.33) * 295;
+            const evSavings = Math.round(rawEvSavings / 1000) * 1000;
+            const evFee = 199000;
+            const evCo2 = Math.round((evKm * 52) * 0.16);
+
+            let monthlyTraditional = 0;
+            let monthlyRentalFee = 0;
+            let monthlySavings = 0;
+            let annualCo2Kg = 0;
+
+            if (currentService === 'ac') {
+                monthlyTraditional = acSavings + 350000; // Base servicio
+                monthlyRentalFee = acFee;
+                monthlySavings = acSavings;
+                annualCo2Kg = acCo2;
+                calcCtaBtn.setAttribute('data-plan', `Plan Clima Solar (${acUnits} equipo/s - ${formatCOP(acFee)})`);
+            } else if (currentService === 'ev') {
+                monthlyTraditional = evSavings + 280000;
+                monthlyRentalFee = evFee;
+                monthlySavings = evSavings;
+                annualCo2Kg = evCo2;
+                calcCtaBtn.setAttribute('data-plan', `Plan Movilidad EV (${formatCOP(evFee)})`);
+            } else if (currentService === 'combo') {
+                monthlyTraditional = acSavings + evSavings + 500000;
+                monthlyRentalFee = (acFee + evFee) - 49000;
+                monthlySavings = acSavings + evSavings;
+                annualCo2Kg = acCo2 + evCo2;
+                calcCtaBtn.setAttribute('data-plan', `Plan Hogar Eco-Total (${formatCOP(monthlyRentalFee)})`);
+            }
+
+            const netBenefit = monthlySavings - monthlyRentalFee;
+
+            billTraditional.textContent = formatCOP(monthlyTraditional);
+            billRental.textContent = formatCOP(monthlyRentalFee);
+            billSavings.textContent = `+${Math.round(monthlySavings).toLocaleString('es-CO')} COP`;
+            
+            if (netBenefit >= 0) {
+                resNetBenefit.textContent = `+${Math.round(netBenefit).toLocaleString('es-CO')} COP / mes`;
+            } else {
+                resNetBenefit.textContent = `Costo neto: ${Math.round(Math.abs(netBenefit)).toLocaleString('es-CO')} COP / mes`;
+            }
+
+            resCo2.textContent = `${annualCo2Kg.toLocaleString('es-CO')} kg de CO₂ evitados al año`;
+        }
+
+        function setServiceMode(mode) {
+            currentService = mode;
+            serviceBtns.forEach(btn => {
+                if (btn.dataset.service === mode) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50/70', 'text-electric-900');
+                    btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+                } else {
+                    btn.classList.remove('border-emerald-500', 'bg-emerald-50/70', 'text-electric-900');
+                    btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+                }
+            });
+
+            if (mode === 'ac') {
+                acControlGroup.classList.remove('hidden');
+                evControlGroup.classList.add('hidden');
+            } else if (mode === 'ev') {
+                acControlGroup.classList.add('hidden');
+                evControlGroup.classList.remove('hidden');
+            } else {
+                acControlGroup.classList.remove('hidden');
+                evControlGroup.classList.remove('hidden');
+            }
+            updateCalculator();
+        }
+
+        serviceBtns.forEach(btn => {
+            btn.addEventListener('click', () => setServiceMode(btn.dataset.service));
+        });
+
+        acHoursInput.addEventListener('input', (e) => {
+            acHours = parseInt(e.target.value, 10);
+            acHoursVal.textContent = `${acHours} hrs/día`;
+            updateCalculator();
+        });
+
+        acMinusBtn.addEventListener('click', () => {
+            if (acUnits > 1) {
+                acUnits--;
+                acUnitsVal.textContent = acUnits;
+                updateCalculator();
+            }
+        });
+
+        acPlusBtn.addEventListener('click', () => {
+            if (acUnits < 5) {
+                acUnits++;
+                acUnitsVal.textContent = acUnits;
+                updateCalculator();
+            }
+        });
+
+        evKmInput.addEventListener('input', (e) => {
+            evKm = parseInt(e.target.value, 10);
+            evKmVal.textContent = `${evKm} km/sem`;
+            updateCalculator();
+        });
+
+        function selectServiceFromCard(mode) {
+            setServiceMode(mode);
+            document.getElementById('calculadora').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        calcCtaBtn.addEventListener('click', () => {
+            const planLabel = calcCtaBtn.getAttribute('data-plan');
+            const selectEl = document.getElementById('selected-plan');
+            for (let opt of selectEl.options) {
+                if (opt.value.includes(planLabel.split(' ')[1])) {
+                    selectEl.value = opt.value;
+                    break;
+                }
+            }
+        });
+
+        function selectPlan(planName) {
+            const selectEl = document.getElementById('selected-plan');
+            selectEl.value = planName;
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 4. Acordeón FAQ Desplegable
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('lucide, svg');
+                
+                content.classList.toggle('hidden');
+                if (!content.classList.contains('hidden')) {
+                    toggle.classList.add('text-emerald-600');
+                } else {
+                    toggle.classList.remove('text-emerald-600');
+                }
+            });
+        });
+
+        // 5. Formulario de Contacto
+        const quoteForm = document.getElementById('quote-form');
+        const formSuccess = document.getElementById('form-success');
+        const confirmName = document.getElementById('confirm-name');
+        const confirmPlan = document.getElementById('confirm-plan');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+
+        quoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            confirmName.textContent = document.getElementById('full-name').value.trim();
+            confirmPlan.textContent = document.getElementById('selected-plan').value;
+
+            quoteForm.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+        });
+
+        resetFormBtn.addEventListener('click', () => {
+            quoteForm.reset();
+            formSuccess.classList.add('hidden');
+            quoteForm.classList.remove('hidden');
+        });
+
+        updateCalculator();
+    </script>
+</body>
+</html>
